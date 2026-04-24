@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: 'Inter', sans-serif; width: 300px; padding: 15px; margin: 0; }
+    h2 { margin: 0 0 12px; font-size: 15px; color: #333; }
+    .field { margin-bottom: 10px; }
+    label { display: block; margin-bottom: 4px; font-size: 12px; color: #666; }
+    input[type="date"] {
+      width: 100%; padding: 7px 8px; border: 1px solid #ddd;
+      border-radius: 4px; font-size: 13px; box-sizing: border-box;
+    }
+    .btn-row { display: flex; gap: 6px; margin-top: 10px; }
+    button {
+      flex: 1; padding: 9px 0; border: none; border-radius: 4px;
+      font-size: 13px; cursor: pointer; font-weight: 500;
+    }
+    #fetchBtn    { background: #00a8e8; color: white; }
+    #fetchBtn:hover { background: #0096d7; }
+    #fetchBtn:disabled { background: #ccc; cursor: not-allowed; }
+    #downloadBtn { background: #28a745; color: white; }
+    #downloadBtn:hover { background: #218838; }
+    #downloadBtn:disabled { background: #aaa; cursor: not-allowed; }
+    #clearBtn { flex: 0 0 auto; padding: 9px 12px; background: #dc3545; color: white; font-size: 13px; }
+    #clearBtn:hover { background: #c82333; }
+    #status {
+      margin-top: 10px; padding: 7px 9px; border-radius: 4px;
+      font-size: 12px; line-height: 1.45; display: none;
+    }
+    #status.running { background: #fff3cd; color: #856404; display: block; }
+    #status.success { background: #d4edda; color: #155724; display: block; }
+    #status.error   { background: #f8d7da; color: #721c24; display: block; }
+    #storageInfo { font-size: 11px; color: #888; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h2>Zerodha P&amp;L Downloader</h2>
+  <div class="field">
+    <label>Start Date</label>
+    <input type="date" id="startDate">
+  </div>
+  <div class="field">
+    <label>End Date</label>
+    <input type="date" id="endDate">
+  </div>
+  <div class="btn-row">
+    <button id="fetchBtn">Fetch P&amp;L</button>
+    <button id="downloadBtn" disabled>Download CSV</button>
+    <button id="clearBtn" title="Clear stored data">&#x2715;</button>
+  </div>
+  <div id="status"></div>
+  <div id="storageInfo"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

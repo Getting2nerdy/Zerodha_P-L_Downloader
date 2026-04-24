@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Zerodha P&L Downloader",
+  "version": "1.0",
+  "description": "Automate fetching P&L data from Zerodha Console and save to CSV",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://console.zerodha.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Zerodha P&L Downloader"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://console.zerodha.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
